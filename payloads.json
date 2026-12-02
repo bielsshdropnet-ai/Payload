@@ -6,6 +6,7 @@
     "porta": "80",
     "payload": "ACL /cdn-proxy/ [instant_split]HTTP/1.400   [lf]Host: [host][lf]Upgrade:DROPNET[lf]Connection: Upgrade[lf]User-Agent: Googlebot/2.1 (+http://www.google.com/bot.html)[crlf]Referer: http://www.google.com[lf][lf]"
   },
+  {
       "nome": "VIVO",
     "tipo": "FLARE",
     "porta": "80",
@@ -35,12 +36,13 @@
     "porta": "80",
     "payload": "[lf]GET / [delay_split]HTTP/1.1 [lf]Host: [host][lf]Connection: upgrade[lf]Upgrade: websocket[lf][lf][split][lf][lf]UNLOCKER / [protocol][lf]Content-Length:9999999999999[lf][lf]"
   },
-    {
+  {
     "nome": "VIVO",
     "tipo": "FLARE",
     "porta": "80",
     "payload": "GET / HTTP/1.1\nHost: [host]\nExpect: 100-continue\n\n[instant_split]\n\nACL /?/ HTTP/1.1\nHost: [host]\nExpect: 100-continue\nUpgrade: websocket\nUser-Agent: Googlebot/2.1 (+http://www.google.com/bot.html)\n\n"
   },
+  {
       "nome": "VIVO",
     "tipo": "FLARE",
     "porta": "80",
@@ -70,12 +72,13 @@
     "porta": "80",
     "payload": "[lf]GET wss://SEU DOMINIO/ [split]HTTP/1.1  [lf]Expect:100-continue[lf]Host: [host][lf]Connection: Upgrade[lf]Upgrade: websocket[lf][lf][split]GET/? HTTP/1.1 [lf]Host: [host][lf]Content-Length:9999999999999[lf][lf]"
   },
-    {
+  {
     "nome": "VIVO",
     "tipo": "FLARE",
     "porta": "80",
     "payload": "\n\rGET / [split]HTTP/1.1 [lf]Host: [host][lf]Upgrade: Websocket[lf][lf]"
   },
+  {
       "nome": "VIVO",
     "tipo": "FLARE",
     "porta": "80",
