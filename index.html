@@ -122,13 +122,13 @@
     <div class="aviso" id="mensagem">✅ Payload copiada com sucesso!</div>
 
     <script>
-        const LINK_DADOS = "https://dl.dropboxusercontent.com/scl/fi/c9p7hregnumwru1ar74wt/MODELO-DE-PAYLOAD.txt?rlkey=1ldnmvsojmci97rp2w5iwk5ec&st=6bl3l42x&dl=1";
+        const LINK_DADOS = "https://raw.githubusercontent.com/bielsshdropnet-ai/Payload/refs/heads/main/payloads.json";
 
         async function carregarPayloads(){
             const container = document.getElementById("listaPayloads");
             try {
                 const resposta = await fetch(LINK_DADOS);
-                if(!resposta.ok) throw new Error("Resposta do Dropbox: " + resposta.status);
+                if(!resposta.ok) throw new Error("Resposta: " + resposta.status);
                 const lista = await resposta.json();
 
                 lista.forEach((item, indice) => {
@@ -138,8 +138,7 @@
                     divCard.innerHTML = `
                         <h3>${item.nome}</h3>
                         <div class="info">
-                            <span class="tag">📶 Operadora: ${item.operadora}</span>
-                            <span class="tag">🌐 CDN: ${item.cdn}</span>
+                            <span class="tag">📌 Tipo: ${item.tipo}</span>
                             <span class="tag">🔌 Porta: ${item.porta}</span>
                         </div>
                         <textarea id="${idCampo}">${item.payload}</textarea>
@@ -148,7 +147,7 @@
                     container.appendChild(divCard);
                 })
             } catch (erro) {
-                container.innerHTML = `<div class="erro">❌ ERRO: ${erro.message}<br>Se aparecer CORS, a solução definitiva é colocar o JSON no GIST / GitHub Pages!</div>`;
+                container.innerHTML = `<div class="erro">❌ ERRO: ${erro.message}</div>`;
             }
         }
 
