@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca de Payloads</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            min-height: 100vh;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1e3a8a;
+            margin-bottom: 12px;
+        }
+
+        .subtitulo {
+            text-align: center;
+            color: #666;
+            margin-bottom: 35px;
+        }
+
+        .card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 22px;
+        }
+
+        .info {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom:10px;
+        }
+        .tag{
+            background:#dbeafe;
+            color:#1e40af;
+            padding:4px 10px;
+            border-radius:20px;
+            font-size:13px;
+            font-weight:600;
+        }
+
+        textarea {
+            width: 100%;
+            height: 180px;
+            padding: 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 12px;
+            resize: vertical;
+            background: #ffffff;
+        }
+
+        .btn-copiar {
+            margin-top: 10px;
+            padding: 11px 24px;
+            border: none;
+            border-radius: 8px;
+            background-color: #2563eb;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .btn-copiar:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        .aviso {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #10b981;
+            color: white;
+            padding: 14px 26px;
+            border-radius: 10px;
+            font-weight: bold;
+            display: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .erro{
+            background-color:#ef4444;
+            color:white;
+            padding:15px;
+            border-radius:8px;
+            text-align:center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📦 Biblioteca de Payloads</h1>
+        <p class="subtitulo">Selecione e copie rapidamente a payload desejada</p>
+        <div id="listaPayloads"></div>
+    </div>
+
+    <div class="aviso" id="mensagem">✅ Payload copiada com sucesso!</div>
+
+    <script>
+        // COLOCA AQUI O LINK RAW DO SEU GIST (RECOMENDADO) OU TENTE O DO DROPBOX (RISCO DE CORS)
+        const LINK_DADOS = "COLOCA_SEU_LINK_AQUI";
+
+        async function carregarPayloads(){
+            const container = document.getElementById("listaPayloads");
+            try {
+                const resposta = await fetch(LINK_DADOS);
+                if(!resposta.ok) throw new Error("Não conseguiu carregar os dados");
+                const lista = await resposta.json();
+
+                lista.forEach((item, indice) => {
+                    const idCampo = "p"+indice;
+                    const divCard = document.createElement("div");
+                    divCard.className = "card";
+                    divCard.innerHTML = `
+                        <h3>${item.nome}</h3>
+                        <div class="info">
+                            <span class="tag">📶 Operadora: ${item.operadora}</span>
+                            <span class="tag">🌐 CDN: ${item.cdn}</span>
+                            <span class="tag">🔌 Porta: ${item.porta}</span>
+                        </div>
+                        <textarea id="${idCampo}">${item.payload}</textarea>
+                        <button class="btn-copiar" onclick="copiar('${idCampo}')">📋 Copiar Payload</button>
+                    `;
+                    container.appendChild(divCard);
+                })
+            } catch (erro) {
+                container.innerHTML = `<div class="erro">❌ ERRO: ${erro.message}<br>Provavelmente CORS ou JSON inválido!</div>`;
+            }
+        }
+
+        function copiar(id) {
+            const campo = document.getElementById(id);
+            navigator.clipboard.writeText(campo.value);
+            const msg = document.getElementById("mensagem");
+            msg.style.display = "block";
+            setTimeout(() => {
+                msg.style.display = "none";
+            }, 2500);
+        }
+
+        carregarPayloads();
+    </script>
+</body>
+</html>
