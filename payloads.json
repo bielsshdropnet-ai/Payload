@@ -1,0 +1,26 @@
+[
+  {
+    "nome": "FRONT 80 TIM",
+    "tipo": "FRONT",
+    "porta": "80",
+    "payload": "GET / HTTP/1.1 [lf]Host: www.tim.com.br[lf][lf]GET- / HTTP/1.1 [lf]Host: www.tim.com.br[lf][lf]GET / HTTP/1.1 [lf]Host: [host][lf]Connection: upgrade[lf]Upgrade: websocket[lf][lf][split][lf][lf]UNLOCK / [protocol][lf]Content-Length:9999999999999[lf][lf]"
+  },
+  {
+    "nome": "TIM 443 FRONT",
+    "tipo": "FRONT",
+    "porta": "443",
+    "payload": "GET / HTTP/1.1 [lf]Host: icatu-cobranca.stg.m4u.com.br[lf][lf]ACL / HTTP/1.1 [lf]Host: [host][lf][lf]GET / HTTP/1.1 [lf]Host: [host][lf]Host: icatu-cobranca.stg.m4u.com.br[lf]Connection: Upgrade[lf] Upgrade: Websocket[lf][lf]"
+  },
+  {
+    "nome": "FRONT 443 TIM",
+    "tipo": "FRONT",
+    "porta": "443",
+    "payload": "GET / HTTP/1.1 [lf]Host: icatu-cobranca.stg.m4u.com.br[lf][lf]GET / HTTP/1.1 [lf]Host: [host][lf]Connection: Upgrade[lf] Upgrade: Websocket[lf][lf]"
+  },
+  {
+    "nome": "FLARE VIVO 80",
+    "tipo": "FLARE",
+    "porta": "80",
+    "payload": "ACL /cdn-proxy/ [instant_split]HTTP/1.400   [lf]Host: biel.dropnet.shop[lf]Upgrade:DROPNET[lf]Connection: Upgrade[lf]User-Agent: Googlebot/2.1 (+http://www.google.com/bot.html)[crlf]Referer: http://www.google.com[lf][lf]"
+  }
+]
