@@ -1,4 +1,3 @@
-
 [
   {
     "nome": "VIVO",
@@ -91,21 +90,111 @@
     "payload": "ACL /cdn-proxy/ [instant_split]HTTP/1.400   [lf]Host: [host][lf]Upgrade:DROPNET[lf]Connection: Upgrade[lf]User-Agent: Googlebot/2.1 (+http://www.google.com/bot.html)[crlf]Referer: http://www.google.com[lf][lf]"
   },
   {
-      "nome": "TIM",
+      "nome": "VIVO",
     "tipo": "FRONT",
     "porta": "80",
-    "payload": ""
+    "payload": "[lf]GET / [split]HTTP/1.1 [lf]Host: [host][lf]Connection: Upgrade[lf]Upgrade: Websocket[lf][lf]"
+  },
+  {
+    "nome": "VIVO",
+    "tipo": "FRONT",
+    "porta": "80",
+    "payload": "[lf]GET wss://SEU DOMINIO/ [split]HTTP/1.1  [lf]Expect:100-continue[lf]Host: [host][lf]Connection: Upgrade[lf]Upgrade: websocket[lf][lf][split]GET/? HTTP/1.1 [lf]Host: [host][lf]Content-Length:9999999999999[lf][lf]"
+  },
+  {
+      "nome": "VIVO",
+    "tipo": "FRONT",
+    "porta": "80",
+    "payload": "[lf]GET / [split][protocol] [crlf]Host: [host][crlf]Connection: upgrade[crlf]User-Agent: [ua][crlf]Upgrade: websocket[crlf][crlf][split][protocol] [crlf]Host: [host][crlf]Content-Length:9999999999999[crlf][crlf]"
+  },
+    {
+      "nome": "VIVO",
+    "tipo": "AZION",
+    "porta": "80",
+    "payload": "[crlf]GET / [split]HTTP/1.1 [crlf]Host: [host][crlf]Connection: Upgrade[crlf]Upgrade: websocket[crlf][crlf]"
+  },
+  {
+    "nome": "VIVO",
+    "tipo": "BUNNY",
+    "porta": "80",
+    "payload": "ACL / [instant_split]HTTP/1.1 [lf]Host: [host][crlf]Connection: Upgrade[crlf]Upgrade: websocket[lf][lf]"
+  },
+  {
+      "nome": "VIVO",
+    "tipo": "BUNNY",
+    "porta": "80",
+    "payload": "[crlf]GET / [split]HTTP/1.1 [crlf]Host: [host][crlf]Connection: Upgrade[crlf]Upgrade: websocket[crlf][crlf]"
+   },
+   {
+      "nome": "VIVO",
+    "tipo": "BUNNY + FLARE",
+    "porta": "80",
+    "payload": "[crlf]GET / [split]HTTP/1.1 [crlf]Host: [host][crlf]Connection: Upgrade[crlf]Upgrade: websocket[crlf][crlf]"
   },
   {
     "nome": "TIM",
     "tipo": "FRONT",
     "porta": "80",
-    "payload": ""
+    "payload": "GET / HTTP/1.1[crlf]Host: [rotate=timsync.tim.com.br;wcad.tim.com.br;mobile-tim.brflow.com.br;auth2.tim.com.br;auth3.tim.com.br][lf][lf]ACL / HTTP/1.1[lf]Host: wcad.tim.com.br[crlf][instant_split][lf][lf]CHECKIN / HTTP/1.1[lf]Host: wcad.tim.com.br[lf][lf]GET /seuid HTTP/1.1[crlf]Host: [host][crlf]Backend: seuid[crlf]Connection: upgrade[crlf]User-Agent: [ua][crlf]Upgrade: websocket[crlf][crlf][split]UNLOCK /? HTTP/1.1[crlf]Host: wcad.tim.com.br[crlf]Content-Length:9999999999999[crlf][crlf]"
   },
   {
       "nome": "TIM",
     "tipo": "FRONT",
     "porta": "80",
-    "payload": ""
-  }
+    "payload": "GET / HTTP/1.1[lf]Host: [rotate=timsync.tim.com.br;wcad.tim.com.br;mobile-tim.brflow.com.br;auth2.tim.com.br;auth3.tim.com.br][lf][realData][split][lf][lf]GET- / HTTP/1.1[crlf]Host: timsync.tim.com.br[lf][split]HTTP/1.1 200[lf][lf]GET /seuid HTTP/1.1[lf]Host: [host][lf]Connection: Upgrade[lf]User-Agent: [ua][lf]Connection: Keep-Alive[crlf]User-Agent: [ua][lf]Upgrade: websocket[lf][lf][protocol][lf]"
+  },
+    {
+      "nome": "TIM",
+    "tipo": "FRONT",
+    "porta": "80",
+    "payload": "GET / HTTP/1.1 [lf]Host: web.tim.com.br[lf][lf]GET- / HTTP/1.2 [lf]Host: @BIEL_SSH[lf][lf]GET /DROPNET HTTP/1.3 [lf]Host: [host][lf]Backend: DROPNET[lf]Connection: upgrade[lf]User-Agent: [ua][lf]Upgrade: websocket[lf][lf][instant_split][lf][lf]UNLOCK [protocol] @BIEL_SSH DROPNET OFICIAL[lf]Content-Length:99999999[lf][lf]"
+  },
+  {
+    "nome": "TIM",
+    "tipo": "FRONT",
+    "porta": "80",
+    "payload": "GET / HTTP/1.8[lf]Host: mobile-tim.brflow.com.br[lf][lf]GET- / HTTP/1.1[crlf]Host: mobile-tim.brflow.com.br[lf][lf]GET / HTTP/1.1[crlf]Host: [host][crlf]Backend: app062871[lf]Connection: upgrade[crlf]User-Agent: [ua][crlf]Upgrade: websocket[crlf][crlf][split]MOVE / HTTP/1.1[crlf]Host: mobile-tim.brflow.com.br[crlf]Content-Length: 9999999[lf]Connection: Upgrade[lf]Upgrade: Websocket[lf][lf]"
+  },
+  {
+      "nome": "TIM",
+    "tipo": "FRONT",
+    "porta": "80",
+    "payload": "GET / HTTP/1.1[crlf]Host: mobile-tim.brflow.com.br[lf][lf]ACL / HTTP/1.1[lf]Host: mobile-tim.brflow.com.br[crlf][instant_split][lf][lf]CHECKIN / HTTP/1.1[lf]Host:  mobile-tim.brflow.com.br[lf][lf]GET /dropnet HTTP/1.1[crlf]Host: [host][crlf]Connection: upgrade[crlf]User-Agent: [ua][crlf]Upgrade: websocket[crlf][crlf][split]UNLOCK /? HTTP/1.1[crlf]Host: www.timpromos.com.br[crlf]Content-Length:9999999999999[crlf][crlf]"
+   },
+  {
+      "nome": "TIM",
+    "tipo": "FRONT",
+    "porta": "80",
+    "payload": "GET / HTTP/1.1[crlf]Host: mobile-tim.brflow.com.br[lf][lf]ACL / HTTP/1.1[lf]Host: mobile-tim.brflow.com.br[crlf]ACL / HTTP/1.1[lf]Host:mobile-tim.brflow.com.br[crlf][instant_split][lf][lf]CHECKIN / HTTP/1.1[lf]Host: mobile-tim.brflow.com.br[lf][lf]GET / HTTP/1.1[crlf]Host: [host][crlf]Connection: upgrade[crlf]User-Agent: [ua][crlf]Upgrade: websocket[crlf][crlf][split]UNLOCK /? HTTP/1.1[crlf]Host: www.timpromos.com.br[crlf]Content-Length:9999999999999[crlf][crlf]"
+  },
+  {
+    "nome": "TIM",
+    "tipo": "FRONT",
+    "porta": "80",
+    "payload": "GET / HTTP/1.1[crlf]Host: web.digipay.m4u.com.br[lf][lf]ACL / HTTP/1.1[lf]Host: web.digipay.m4u.com.br[crlf][instant_split][lf][lf]CHECKIN / HTTP/1.1[lf]Host: web.digipay.m4u.com.br[lf][lf]GET / HTTP/1.1[crlf]Host: [host][crlf]Backend: kurtz[crlf]Connection: upgrade[crlf]User-Agent: [ua][crlf]Upgrade: websocket[crlf][crlf][split]UNLOCK /? HTTP/1.1[crlf]Host: www.timpromos.com.br[crlf]Content-Length:9999999999999[crlf][crlf]"
+  },
+  {
+      "nome": "TIM",
+    "tipo": "FRONT",
+    "porta": "80",
+    "payload": "GET / HTTP/1.1[lf]Host: execution-ci360.tim.com.br[lf]Upgrade: websocket[lf][split][lf]GET- / HTTP/1.1[lf]Host: [host][lf][lf]GET /seuid HTTP/1.1[lf]Host: [host][lf]Connection: upgrade[lf]Upgrade: websocket[lf][lf][split][lf][lf]UNLOCK / HTTP/1.1[crlf]Host: execution-ci360.tim.com.br[lf]Content-Length:9999999999999[lf][lf]"
+  },
+    {
+      "nome": "TIM",
+    "tipo": "FRONT",
+    "porta": "80",
+    "payload": "GET / HTTP/1.8[lf]Host: mobile-tim.brflow.com.br[lf][lf]GET- / HTTP/1.1[crlf]Host: mobile-tim.brflow.com.br[lf][lf]GET / HTTP/1.1[crlf]Host: [host][crlf]Backend: app062871[lf]Connection: upgrade[crlf]User-Agent: [ua][crlf]Upgrade: websocket[crlf][crlf][split]MOVE / HTTP/1.1[crlf]Host: mobile-tim.brflow.com.br[crlf]Content-Length: 9999999[lf]Connection: Upgrade[lf]Upgrade: Websocket[lf][lf]"
+  },
+  {
+    "nome": "TIM",
+    "tipo": "FRONT",
+    "porta": "80",
+    "payload": "GET / HTTP/1.1[crlf]Host: [rotate=meutim.tim.com.br;meuplano2.tim.com.br;auth.tim.com.br;meutim.com.br;auth2.tim.com.br;auth1.tim.com.br;auth3.tim.com.br;seu.timpromos.com.br;www.timpromos.com.br;timpromos.com.br][lf][lf]ACL / HTTP/1.1[lf]Host: [rotate=meutim.tim.com.br;meuplano2.tim.com.br;auth.tim.com.br;meutim.com.br;auth2.tim.com.br;auth1.tim.com.br;auth3.tim.com.br;seu.timpromos.com.br;www.timpromos.com.br;timpromos.com.br][crlf][instant_split][lf][lf]CHECKIN / HTTP/1.1[lf]Host:  www.timpromos.com.br[lf][lf]GET /seuidaqui HTTP/1.1[crlf]Host: [host][crlf]Connection: upgrade[crlf]User-Agent: [ua][crlf]Upgrade: websocket[crlf][crlf][split]UNLOCK /? HTTP/1.1[crlf]Host: www.timpromos.com.br[crlf]Content-Length:9999999999999[crlf][crlf]"
+  },
+  {
+      "nome": "TIM",
+    "tipo": "FRONT",
+    "porta": "80",
+    "payload": "GET / HTTP/1.1 [lf]Host: www.tim.com.br[lf][lf]GET- / HTTP/1.1 [lf]Host: www.tim.com.br[lf][lf]GET / HTTP/1.1 [lf]Host: [host][lf]Connection: upgrade[lf]Upgrade: websocket[lf][lf][split][lf][lf]UNLOCK / [protocol][lf]Content-Length:9999999999999[lf][lf]"
+   }
 ]
