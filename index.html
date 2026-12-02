@@ -1,167 +1,764 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Biblioteca de Payloads</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090e13">
+<title>DROPNET | Payload Manager</title>
 
-        body {
-            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
-            min-height: 100vh;
-            padding: 30px 15px;
-        }
+<style>
+:root {
+    --bg: #090e13;
+    --panel: #101820;
+    --card: #121d26;
+    --border: #24323d;
+    --green: #10b981;
+    --green2: #34d399;
+    --white: #f1f5f9;
+    --muted: #81909d;
+}
 
-        .container {
-            max-width: 850px;
-            margin: 0 auto;
-            background-color: #ffffff;
-            border-radius: 16px;
-            padding: 35px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
 
-        h1 {
-            text-align: center;
-            color: #1e3a8a;
-            margin-bottom: 12px;
-        }
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 50% -15%, #174633 0%, transparent 45%),
+        var(--bg);
+    color: var(--white);
+}
 
-        .subtitulo {
-            text-align: center;
-            color: #666;
-            margin-bottom: 35px;
-        }
+button, input, textarea {
+    font: inherit;
+}
 
-        .card {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 22px;
-        }
+.container {
+    max-width: 1050px;
+    margin: auto;
+    padding: 28px 20px;
+}
 
-        .info {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-bottom:10px;
-        }
-        .tag{
-            background:#dbeafe;
-            color:#1e40af;
-            padding:4px 10px;
-            border-radius:20px;
-            font-size:13px;
-            font-weight:600;
-        }
+/* HEADER */
 
-        textarea {
-            width: 100%;
-            height: 180px;
-            padding: 14px;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            font-size: 12px;
-            resize: vertical;
-            background: #ffffff;
-        }
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px 0 25px;
+    border-bottom: 1px solid var(--border);
+}
 
-        .btn-copiar {
-            margin-top: 10px;
-            padding: 11px 24px;
-            border: none;
-            border-radius: 8px;
-            background-color: #2563eb;
-            color: white;
-            font-weight: 600;
-            cursor: pointer;
-            transition: 0.3s ease;
-        }
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
 
-        .btn-copiar:hover {
-            background-color: #1d4ed8;
-            transform: translateY(-2px);
-        }
+.brand-icon {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg, #10b981, #047857);
+    color: #04150e;
+    border-radius: 12px;
+    font-size: 25px;
+    font-weight: 900;
+    box-shadow: 0 5px 20px #10b98130;
+}
 
-        .aviso {
-            position: fixed;
-            bottom: 30px;
-            left: 50%;
-            transform: translateX(-50%);
-            background-color: #10b981;
-            color: white;
-            padding: 14px 26px;
-            border-radius: 10px;
-            font-weight: bold;
-            display: none;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-        }
-        .erro{
-            background-color:#ef4444;
-            color:white;
-            padding:15px;
-            border-radius:8px;
-            text-align:center;
-        }
-    </style>
+.brand-name {
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+}
+
+.brand-name span {
+    color: var(--green2);
+}
+
+.brand-subtitle {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+    letter-spacing: .7px;
+}
+
+.connection {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--green2);
+    background: #10271f;
+    border: 1px solid #205b43;
+    border-radius: 30px;
+    padding: 9px 13px;
+}
+
+.connection-dot {
+    width: 7px;
+    height: 7px;
+    background: var(--green);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--green);
+}
+
+/* INTRO */
+
+.hero {
+    padding: 40px 0 30px;
+}
+
+.eyebrow {
+    color: var(--green2);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.hero h1 {
+    font-size: clamp(27px, 5vw, 37px);
+    letter-spacing: -.8px;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--muted);
+    max-width: 550px;
+}
+
+/* STATS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-bottom: 30px;
+}
+
+.stat {
+    background: linear-gradient(145deg, #14221f, #101820);
+    border: 1px solid #263c35;
+    border-radius: 13px;
+    padding: 17px;
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 9px;
+}
+
+.stat-value {
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--green2);
+}
+
+/* TOOLBAR */
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+.toolbar h2 {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.toolbar-actions {
+    display: flex;
+    gap: 9px;
+}
+
+.search-box {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.search-box input {
+    width: 100%;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--white);
+    outline: none;
+    border-radius: 10px;
+    padding: 14px 15px 14px 42px;
+    font-size: 13px;
+    transition: .2s;
+}
+
+.search-box input:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px #10b98115;
+}
+
+.search-box input::placeholder {
+    color: #687986;
+}
+
+.search-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+}
+
+.btn-refresh {
+    border: 1px solid #28533f;
+    background: #10271f;
+    color: var(--green2);
+    border-radius: 9px;
+    padding: 10px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.btn-refresh:hover {
+    background: #174632;
+}
+
+.btn-refresh:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+/* PAYLOAD CARD */
+
+.payload-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.payload-card {
+    min-width: 0;
+    background: linear-gradient(145deg, #14202a, #101820);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 19px;
+    transition: .25s;
+}
+
+.payload-card:hover {
+    border-color: #287957;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px #0004;
+}
+
+.card-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.card-heading h3 {
+    font-size: 15px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.card-symbol {
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: #123a2a;
+    color: var(--green2);
+    font-size: 17px;
+}
+
+.metadata {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.metadata span {
+    background: #1a2933;
+    border: 1px solid #2a3b46;
+    border-radius: 6px;
+    padding: 7px 9px;
+    color: #aebcc7;
+    font-size: 11px;
+}
+
+.metadata strong {
+    color: var(--green2);
+    font-weight: 700;
+}
+
+/* TERMINAL */
+
+.terminal {
+    background: #080d12;
+    border: 1px solid #273640;
+    border-radius: 9px;
+    overflow: hidden;
+}
+
+.terminal-header {
+    height: 36px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 12px;
+    background: #131e27;
+    border-bottom: 1px solid #273640;
+}
+
+.terminal-header i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #64748b;
+}
+
+.terminal-header small {
+    margin-left: 7px;
+    color: #788b98;
+    font-size: 10px;
+    letter-spacing: .8px;
+}
+
+.terminal textarea {
+    display: block;
+    width: 100%;
+    min-height: 125px;
+    resize: vertical;
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 14px;
+    color: #8ce7b9;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+/* BUTTON */
+
+.card-footer {
+    margin-top: 13px;
+}
+
+.copy-btn {
+    width: 100%;
+    border: 1px solid #159b6a;
+    border-radius: 8px;
+    padding: 12px;
+    background: linear-gradient(135deg, #059669, #10b981);
+    color: #04150e;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.copy-btn:hover {
+    filter: brightness(1.12);
+    box-shadow: 0 5px 18px #10b98125;
+}
+
+.copy-btn:active {
+    transform: scale(.98);
+}
+
+/* STATES */
+
+.state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 45px 20px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.state.error {
+    color: #fca5a5;
+}
+
+.footer {
+    margin-top: 50px;
+    border-top: 1px solid var(--border);
+    padding: 22px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    color: #71818e;
+    font-size: 11px;
+}
+
+.footer strong {
+    color: var(--green2);
+    letter-spacing: 1px;
+}
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translate(-50%, 15px);
+    background: #123b2a;
+    border: 1px solid #1b8c5b;
+    color: #a7f3d0;
+    padding: 13px 20px;
+    border-radius: 9px;
+    font-size: 12px;
+    opacity: 0;
+    transition: .25s;
+    pointer-events: none;
+    z-index: 20;
+    text-align: center;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+@media(max-width:700px) {
+    .container {
+        padding: 18px 14px;
+    }
+
+    .payload-list {
+        grid-template-columns: 1fr;
+    }
+
+    .header {
+        padding-top: 10px;
+    }
+
+    .hero {
+        padding-top: 32px;
+    }
+}
+
+@media(max-width:400px) {
+    .connection {
+        font-size: 0;
+        padding: 10px;
+    }
+
+    .connection-dot {
+        width: 8px;
+        height: 8px;
+    }
+
+    .brand-name {
+        font-size: 18px;
+    }
+
+    .toolbar {
+        align-items: flex-start;
+    }
+}
+</style>
 </head>
+
 <body>
-    <div class="container">
-        <h1>📦 Biblioteca de Payloads</h1>
-        <p class="subtitulo">Selecione e copie rapidamente a payload desejada</p>
-        <div id="listaPayloads"></div>
-    </div>
 
-    <div class="aviso" id="mensagem">✅ Payload copiada com sucesso!</div>
+<div class="container">
 
-    <script>
-        const LINK_DADOS = "https://raw.githubusercontent.com/bielsshdropnet-ai/Payload/refs/heads/main/payloads.json";
+    <header class="header">
+        <div class="brand">
+            <div class="brand-icon">D</div>
+            <div>
+                <div class="brand-name">DROP<span>NET</span></div>
+                <div class="brand-subtitle">NETWORK SOLUTIONS</div>
+            </div>
+        </div>
 
-        async function carregarPayloads(){
-            const container = document.getElementById("listaPayloads");
-            try {
-                const resposta = await fetch(LINK_DADOS);
-                if(!resposta.ok) throw new Error("Resposta: " + resposta.status);
-                const lista = await resposta.json();
+        <div class="connection">
+            <span class="connection-dot"></span>
+            GITHUB DATA
+        </div>
+    </header>
 
-                lista.forEach((item, indice) => {
-                    const idCampo = "p"+indice;
-                    const divCard = document.createElement("div");
-                    divCard.className = "card";
-                    divCard.innerHTML = `
-                        <h3>${item.nome}</h3>
-                        <div class="info">
-                            <span class="tag">📌 Tipo: ${item.tipo}</span>
-                            <span class="tag">🔌 Porta: ${item.porta}</span>
-                        </div>
-                        <textarea id="${idCampo}">${item.payload}</textarea>
-                        <button class="btn-copiar" onclick="copiar('${idCampo}')">📋 Copiar Payload</button>
-                    `;
-                    container.appendChild(divCard);
-                })
-            } catch (erro) {
-                container.innerHTML = `<div class="erro">❌ ERRO: ${erro.message}</div>`;
+    <section class="hero">
+        <div class="eyebrow">DROPNET / RESOURCES</div>
+        <h1>Payload Manager</h1>
+        <p>
+            Biblioteca centralizada de configurações de conexão.
+            Consulte, pesquise e copie suas payloads em poucos segundos.
+        </p>
+    </section>
+
+    <section class="stats">
+        <div class="stat">
+            <div class="stat-label">PAYLOADS DISPONÍVEIS</div>
+            <div class="stat-value" id="total">--</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-label">STATUS DA BIBLIOTECA</div>
+            <div class="stat-value" id="status" style="font-size:17px">
+                Verificando
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="toolbar">
+            <h2>Biblioteca de configurações</h2>
+            <div class="toolbar-actions">
+                <button class="btn-refresh" id="refresh">
+                    ↻ Atualizar dados
+                </button>
+            </div>
+        </div>
+
+        <div class="search-box">
+            <span class="search-icon">⌕</span>
+            <input
+                type="search"
+                id="pesquisa"
+                placeholder="Pesquisar por nome, tipo ou porta..."
+                autocomplete="off"
+            >
+        </div>
+
+        <div class="payload-list" id="lista">
+            <div class="state">Carregando biblioteca DROPNET...</div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div><strong>DROPNET</strong> · Network Solutions</div>
+        <div>Biblioteca de configurações</div>
+    </footer>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const LINK_DADOS =
+"https://raw.githubusercontent.com/bielsshdropnet-ai/Payload/refs/heads/main/payloads.json";
+
+const lista = document.getElementById("lista");
+const total = document.getElementById("total");
+const status = document.getElementById("status");
+const pesquisa = document.getElementById("pesquisa");
+const refresh = document.getElementById("refresh");
+const toast = document.getElementById("toast");
+
+let payloads = [];
+let toastTimer;
+
+function elemento(tag, classe, texto) {
+    const el = document.createElement(tag);
+    if (classe) el.className = classe;
+    if (texto !== undefined) el.textContent = texto;
+    return el;
+}
+
+function mostrarToast(texto) {
+    toast.textContent = texto;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 2500);
+}
+
+async function carregarPayloads() {
+    refresh.disabled = true;
+    refresh.textContent = "Carregando...";
+
+    lista.replaceChildren(
+        elemento("div", "state", "Conectando à biblioteca DROPNET...")
+    );
+
+    try {
+        const resposta = await fetch(LINK_DADOS + "?t=" + Date.now());
+
+        if (!resposta.ok) {
+            throw new Error("Erro HTTP " + resposta.status);
+        }
+
+        const dados = await resposta.json();
+
+        if (!Array.isArray(dados)) {
+            throw new Error("Formato de JSON inválido.");
+        }
+
+        payloads = dados;
+        total.textContent = payloads.length;
+        status.textContent = "ONLINE";
+
+        renderizar();
+
+    } catch (erro) {
+        payloads = [];
+        total.textContent = "--";
+        status.textContent = "ERRO";
+
+        const mensagem = elemento(
+            "div",
+            "state error",
+            "Não foi possível carregar os dados. " + erro.message
+        );
+
+        lista.replaceChildren(mensagem);
+
+    } finally {
+        refresh.disabled = false;
+        refresh.textContent = "↻ Atualizar dados";
+    }
+}
+
+function criarCard(item, indice) {
+    const card = elemento("article", "payload-card");
+
+    const heading = elemento("div", "card-heading");
+    const titulo = elemento(
+        "h3",
+        "",
+        item.nome || "Payload " + (indice + 1)
+    );
+
+    const simbolo = elemento("div", "card-symbol", "⌘");
+    heading.append(titulo, simbolo);
+
+    const metadata = elemento("div", "metadata");
+
+    const tipo = elemento("span");
+    tipo.textContent = "TIPO: ";
+    tipo.appendChild(elemento("strong", "", item.tipo || "N/D"));
+
+    const porta = elemento("span");
+    porta.textContent = "PORTA: ";
+    porta.appendChild(elemento("strong", "", item.porta || "N/D"));
+
+    metadata.append(tipo, porta);
+
+    const terminal = elemento("div", "terminal");
+    const terminalHeader = elemento("div", "terminal-header");
+
+    for (let i = 0; i < 3; i++) {
+        terminalHeader.appendChild(elemento("i"));
+    }
+
+    terminalHeader.appendChild(
+        elemento("small", "", "PAYLOAD.CONFIG")
+    );
+
+    const campo = elemento("textarea");
+    campo.readOnly = true;
+    campo.value = item.payload || "";
+    campo.setAttribute("aria-label", "Conteúdo da payload");
+
+    terminal.append(terminalHeader, campo);
+
+    const footer = elemento("div", "card-footer");
+    const button = elemento("button", "copy-btn", "▣  COPIAR PAYLOAD");
+
+    button.type = "button";
+    button.addEventListener("click", () => copiar(campo, button));
+
+    footer.appendChild(button);
+
+    card.append(heading, metadata, terminal, footer);
+
+    return card;
+}
+
+function renderizar() {
+    const termo = pesquisa.value.trim().toLowerCase();
+
+    const filtrados = payloads.filter(item => {
+        return [
+            item.nome,
+            item.tipo,
+            item.porta,
+            item.payload
+        ].some(valor =>
+            String(valor || "").toLowerCase().includes(termo)
+        );
+    });
+
+    lista.replaceChildren();
+
+    if (!filtrados.length) {
+        lista.appendChild(
+            elemento(
+                "div",
+                "state",
+                "Nenhuma payload encontrada para essa pesquisa."
+            )
+        );
+        return;
+    }
+
+    filtrados.forEach((item, indice) => {
+        lista.appendChild(criarCard(item, indice));
+    });
+}
+
+async function copiar(campo, botao) {
+    try {
+        if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(campo.value);
+        } else {
+            campo.focus();
+            campo.select();
+
+            if (!document.execCommand("copy")) {
+                throw new Error("Falha na cópia.");
             }
         }
 
-        function copiar(id) {
-            const campo = document.getElementById(id);
-            navigator.clipboard.writeText(campo.value);
-            const msg = document.getElementById("mensagem");
-            msg.style.display = "block";
-            setTimeout(() => {
-                msg.style.display = "none";
-            }, 2500);
-        }
+        botao.textContent = "✓  PAYLOAD COPIADA";
+        mostrarToast("Payload copiada com sucesso!");
 
-        carregarPayloads();
-    </script>
+        setTimeout(() => {
+            botao.textContent = "▣  COPIAR PAYLOAD";
+        }, 2000);
+
+    } catch (erro) {
+        mostrarToast("Não foi possível copiar a payload.");
+    }
+}
+
+pesquisa.addEventListener("input", renderizar);
+refresh.addEventListener("click", carregarPayloads);
+
+carregarPayloads();
+</script>
+
 </body>
 </html>
