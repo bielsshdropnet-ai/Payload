@@ -1,26 +1,108 @@
+
 [
   {
-    "nome": "FRONT 80 TIM",
-    "tipo": "FRONT",
-    "porta": "80",
-    "payload": "GET / HTTP/1.1 [lf]Host: www.tim.com.br[lf][lf]GET- / HTTP/1.1 [lf]Host: www.tim.com.br[lf][lf]GET / HTTP/1.1 [lf]Host: [host][lf]Connection: upgrade[lf]Upgrade: websocket[lf][lf][split][lf][lf]UNLOCK / [protocol][lf]Content-Length:9999999999999[lf][lf]"
-  },
-  {
-    "nome": "TIM 443 FRONT",
-    "tipo": "FRONT",
-    "porta": "443",
-    "payload": "GET / HTTP/1.1 [lf]Host: icatu-cobranca.stg.m4u.com.br[lf][lf]ACL / HTTP/1.1 [lf]Host: [host][lf][lf]GET / HTTP/1.1 [lf]Host: [host][lf]Host: icatu-cobranca.stg.m4u.com.br[lf]Connection: Upgrade[lf] Upgrade: Websocket[lf][lf]"
-  },
-  {
-    "nome": "FRONT 443 TIM",
-    "tipo": "FRONT",
-    "porta": "443",
-    "payload": "GET / HTTP/1.1 [lf]Host: icatu-cobranca.stg.m4u.com.br[lf][lf]GET / HTTP/1.1 [lf]Host: [host][lf]Connection: Upgrade[lf] Upgrade: Websocket[lf][lf]"
-  },
-  {
-    "nome": "FLARE VIVO 80",
+    "nome": "VIVO",
     "tipo": "FLARE",
     "porta": "80",
-    "payload": "ACL /cdn-proxy/ [instant_split]HTTP/1.400   [lf]Host: biel.dropnet.shop[lf]Upgrade:DROPNET[lf]Connection: Upgrade[lf]User-Agent: Googlebot/2.1 (+http://www.google.com/bot.html)[crlf]Referer: http://www.google.com[lf][lf]"
+    "payload": "ACL /cdn-proxy/ [instant_split]HTTP/1.400   [lf]Host: [host][lf]Upgrade:DROPNET[lf]Connection: Upgrade[lf]User-Agent: Googlebot/2.1 (+http://www.google.com/bot.html)[crlf]Referer: http://www.google.com[lf][lf]"
+  },
+      "nome": "VIVO",
+    "tipo": "FLARE",
+    "porta": "80",
+    "payload": "\n\rGET wss://SEU DOMINIO/ [split]HTTP/1.1 [lf]Expect:100-continue[lf]Host: [host][crlf]Connection: Upgrade[crlf]Upgrade: websocket[crlf][crlf]"
+  },
+  {
+    "nome": "VIVO",
+    "tipo": "FLARE",
+    "porta": "80",
+    "payload": "ACL / [instant_split]HTTP/1.1 [lf]Host: biel.dpnet.online[crlf]Connection: Upgrade[crlf]Upgrade: websocket[crlf][crlf]"
+  },
+  {
+      "nome": "VIVO",
+    "tipo": "FLARE",
+    "porta": "80",
+    "payload": "ACL / HTTP/1.1\nHost:[host][lf] [rotate=4field.vivo.com.br;acesso.vivo.com.br;aceitedigital.vivo.com.br;api.app.vivo.com.br;api.vivo.com.br]\nUpgrade: websocket\n\n"
+  },
+  {
+    "nome": "VIVO",
+    "tipo": "FLARE",
+    "porta": "80",
+    "payload": "ACL / [delay_split]HTTP/1.1 [lf]Host: [host][lf]http://www.google.com:80[protocol]Host: [host][lf]X-Online-Host: [host][lf]Connection: Upgrade[lf]Upgrade: websocket[crlf]User-Agent: [ua][lf][lf]"
+  },
+  {
+      "nome": "VIVO",
+    "tipo": "FLARE",
+    "porta": "80",
+    "payload": "[lf]GET / [delay_split]HTTP/1.1 [lf]Host: [host][lf]Connection: upgrade[lf]Upgrade: websocket[lf][lf][split][lf][lf]UNLOCKER / [protocol][lf]Content-Length:9999999999999[lf][lf]"
+  },
+    {
+    "nome": "VIVO",
+    "tipo": "FLARE",
+    "porta": "80",
+    "payload": "GET / HTTP/1.1\nHost: [host]\nExpect: 100-continue\n\n[instant_split]\n\nACL /?/ HTTP/1.1\nHost: [host]\nExpect: 100-continue\nUpgrade: websocket\nUser-Agent: Googlebot/2.1 (+http://www.google.com/bot.html)\n\n"
+  },
+      "nome": "VIVO",
+    "tipo": "FLARE",
+    "porta": "80",
+    "payload": "ACL / [instant_split]HTTP/1.1 [lf]Host: [host][crlf]Connection: Upgrade[crlf]Upgrade: websocket[lf][lf]"
+  },
+  {
+    "nome": "VIVO",
+    "tipo": "FLARE",
+    "porta": "80",
+    "payload": "[crlf]GET / [split]HTTP/1.1 [crlf]Host: [host][crlf]Connection: Upgrade[crlf]Upgrade: websocket[crlf][crlf]"
+  },
+  {
+      "nome": "VIVO",
+    "tipo": "FLARE",
+    "porta": "80",
+    "payload": "\n\rGET wss://SEU DOMINIO/ [split]HTTP/1.1  [lf]Expect:100-continue[lf]Host: [host][split][crlf]Connection: Upgrade[crlf]Upgrade: websocket[crlf][crlf]"
+  },
+  {
+    "nome": "VIVO",
+    "tipo": "FLARE",
+    "porta": "80",
+    "payload": "\n\rGET wss://SEU DOMINIO/ [split]HTTP/1.1  [lf]Expect:100-continue[lf]Host: [host][crlf]Connection: Upgrade[crlf]Upgrade: websocket[crlf][crlf][split]GET/? HTTP/1.1 [crlf]Host: [host][crlf]Content-Length:9999999999999[crlf][crlf]"
+  },
+  {
+      "nome": "VIVO",
+    "tipo": "FLARE",
+    "porta": "80",
+    "payload": "[lf]GET wss://SEU DOMINIO/ [split]HTTP/1.1  [lf]Expect:100-continue[lf]Host: [host][lf]Connection: Upgrade[lf]Upgrade: websocket[lf][lf][split]GET/? HTTP/1.1 [lf]Host: [host][lf]Content-Length:9999999999999[lf][lf]"
+  },
+    {
+    "nome": "VIVO",
+    "tipo": "FLARE",
+    "porta": "80",
+    "payload": "\n\rGET / [split]HTTP/1.1 [lf]Host: [host][lf]Upgrade: Websocket[lf][lf]"
+  },
+      "nome": "VIVO",
+    "tipo": "FLARE",
+    "porta": "80",
+    "payload": "ACL / [split]HTTP/1.1 [lf]Host: [host][lf]Upgrade: Websocket[lf][lf]"
+  },
+  {
+    "nome": "VIVO",
+    "tipo": "FLARE",
+    "porta": "80",
+    "payload": "ACL /cdn-proxy/ [instant_split]HTTP/1.400   [lf]Host: [host][lf]Upgrade:DROPNET[lf]Connection: Upgrade[lf]User-Agent: Googlebot/2.1 (+http://www.google.com/bot.html)[crlf]Referer: http://www.google.com[lf][lf]"
+  },
+  {
+      "nome": "TIM",
+    "tipo": "FRONT",
+    "porta": "80",
+    "payload": ""
+  },
+  {
+    "nome": "TIM",
+    "tipo": "FRONT",
+    "porta": "80",
+    "payload": ""
+  },
+  {
+      "nome": "TIM",
+    "tipo": "FRONT",
+    "porta": "80",
+    "payload": ""
   }
 ]
