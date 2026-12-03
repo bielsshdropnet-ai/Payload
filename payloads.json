@@ -200,8 +200,20 @@
    {
       "nome": "PADRÃO",
     "tipo": "CDN",
-    "porta": "80",
+    "porta": "80,443",
     "payload": "GET / HTTP/1.1[lf]Host: [host][lf]Connection: Upgrade[lf] Upgrade: Websocket[lf][lf]"
+  },
+  {
+      "nome": "PADRÃO",
+    "tipo": "CDN",
+    "porta": "80,443",
+    "payload": "GET / HTTP/1.1[lf]Host: [host][lf]Upgrade: websocket[lf]x-skip: 200[lf]npv-x: ok[lf][lf]"
+  },
+  {
+      "nome": "PADRÃO",
+    "tipo": "CDN",
+    "porta": "80,443",
+    "payload": "GET / HTTP/1.1[crlf]Host: [host][crlf]Upgrade: Websocket[crlf][crlf]"
   },
   {
     "nome": "TIM",
