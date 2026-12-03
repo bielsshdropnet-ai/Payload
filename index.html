@@ -296,6 +296,119 @@ mark {
     padding: 0 1px;
 }
 
+/* ===== LINHAS REFINADAS ===== */
+
+.itens { padding: 10px 12px calc(24px + env(safe-area-inset-bottom)); }
+
+.linha {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: auto;
+    margin-bottom: 8px;
+    padding: 12px;
+    border: 1px solid var(--linha);
+    border-radius: 13px;
+    background: var(--card);
+    cursor: pointer;
+    text-align: left;
+    transition: border-color .15s, background .15s, transform .1s;
+}
+
+.linha:hover { background: #16212b; border-color: var(--linha2); }
+.linha:active { transform: scale(.992); }
+
+.linha.sel {
+    background: #142029;
+    border-color: var(--verde-linha);
+    box-shadow: inset 3px 0 0 var(--verde);
+}
+
+.avatar {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    color: hsl(var(--h) 75% 70%);
+    background: hsl(var(--h) 55% 45% / .16);
+    border: 1px solid hsl(var(--h) 55% 50% / .3);
+}
+
+.linha-nome { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+.linha-nome .estrela { color: var(--amarelo); font-size: 13px; }
+
+.chips-linha { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+
+.chip-tipo {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .4px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    color: hsl(var(--h) 75% 70%);
+    background: hsl(var(--h) 55% 45% / .15);
+}
+
+.chip-porta {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 6px;
+    color: var(--suave);
+    background: #1a2530;
+}
+
+.linha-previa {
+    margin-top: 7px;
+    font-family: Consolas, "SF Mono", monospace;
+    font-size: 11.5px;
+    color: #587566;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.copiar-rapido {
+    flex-shrink: 0;
+    min-width: 82px;
+    height: 36px;
+    padding: 0 14px;
+    border: none;
+    border-radius: 9px;
+    background: var(--verde);
+    color: #04140a;
+    font-size: 12.5px;
+    font-weight: 800;
+    transition: .15s;
+}
+
+.copiar-rapido:active { transform: scale(.95); }
+.copiar-rapido.ok { background: var(--verde-bg); color: var(--verde); }
+
+.ponto-tipo {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 7px;
+    vertical-align: middle;
+    border-radius: 50%;
+    background: hsl(var(--h) 70% 60%);
+}
+
+.detalhe-rotulo {
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--verde);
+}
+
 /* ----- coluna de detalhes ----- */
 
 .col-detalhe {
@@ -634,6 +747,13 @@ function destacar(texto, termo) {
     return frag;
 }
 
+function matiz(t) {
+    let h = 0;
+    const s = String(t || "x");
+    for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 360;
+    return h;
+}
+
 function nomeDe(item, i) {
     return item.nome || "Payload " + (i + 1);
 }
@@ -742,7 +862,12 @@ function montarFiltros() {
     };
 
     filtrosEl.appendChild(botao("Todas", filtroTipo === "Todas", escolher("Todas")));
-    tipos().forEach(t => filtrosEl.appendChild(botao(t, filtroTipo === t, escolher(t))));
+    tipos().forEach(t => {
+        const b = botao(t, filtroTipo === t, escolher(t));
+        b.style.setProperty("--h", matiz(t));
+        b.prepend(criar("i", "ponto-tipo"));
+        filtrosEl.appendChild(b);
+    });
     filtrosEl.appendChild(botao("★ Favoritas", filtroTipo === "Favoritas", escolher("Favoritas")));
 }
 
@@ -768,7 +893,7 @@ function renderizarLista(filtrados) {
 
     itensEl.replaceChildren();
     contagem.textContent = payloads.length
-        ? filtrados.length + " de " + payloads.length + " payloads"
+        ? filtrados.length + " de " + payloads.length + " payloads · " + tipos().length + " tipos"
         : "Nenhuma payload";
 
     if (!filtrados.length) {
@@ -785,27 +910,54 @@ function renderizarLista(filtrados) {
 
     filtrados.forEach((item, i) => {
         const k = chave(item);
-        const linha = criar("button", "linha" + (k === selecionada ? " sel" : ""));
-        linha.type = "button";
+        const linha = criar("div", "linha" + (k === selecionada ? " sel" : ""));
         linha.setAttribute("role", "option");
+        linha.setAttribute("tabindex", "0");
         linha.setAttribute("aria-selected", k === selecionada ? "true" : "false");
         linha.dataset.k = k;
+        linha.style.setProperty("--h", matiz(item.tipo));
 
-        const num = criar("div", "linha-num", String(i + 1).padStart(2, "0"));
+        const nomeTxt = nomeDe(item, i);
+        const iniciais = nomeTxt.replace(/[^A-Za-zÀ-ú0-9]/g, "").slice(0, 2).toUpperCase() || "#";
+        const avatar = criar("div", "avatar", iniciais);
 
         const info = criar("div", "linha-info");
+
         const nome = criar("div", "linha-nome");
-        nome.appendChild(destacar(nomeDe(item, i), termo));
+        const nomeSpan = criar("span");
+        nomeSpan.appendChild(destacar(nomeTxt, termo));
+        nome.appendChild(nomeSpan);
+        if (favoritas.has(k)) nome.appendChild(criar("span", "estrela", "★"));
 
-        const sub = criar("div", "linha-sub");
-        sub.appendChild(destacar((item.tipo || "N/D") + "  ·  Porta " + (item.porta || "N/D"), termo));
+        const chips = criar("div", "chips-linha");
+        const cTipo = criar("span", "chip-tipo");
+        cTipo.appendChild(destacar(item.tipo || "N/D", termo));
+        const cPorta = criar("span", "chip-porta");
+        cPorta.appendChild(destacar("Porta " + (item.porta || "N/D"), termo));
+        chips.append(cTipo, cPorta);
 
-        info.append(nome, sub);
-        linha.append(num, info);
+        const previa = criar("div", "linha-previa", String(item.payload || "").replace(/\s+/g, " ").slice(0, 90));
 
-        if (favoritas.has(k)) linha.appendChild(criar("div", "linha-fav", "★"));
+        info.append(nome, chips, previa);
+
+        const rapido = criar("button", "copiar-rapido", "Copiar");
+        rapido.type = "button";
+        rapido.dataset.rotulo = "Copiar";
+        rapido.setAttribute("aria-label", "Copiar " + nomeTxt);
+        rapido.addEventListener("click", e => {
+            e.stopPropagation();
+            copiar(item.payload || "", rapido);
+        });
+
+        linha.append(avatar, info, rapido);
 
         linha.addEventListener("click", () => selecionar(k, true));
+        linha.addEventListener("keydown", e => {
+            if (e.target === linha && (e.key === "Enter" || e.key === " ")) {
+                e.preventDefault();
+                selecionar(k, true);
+            }
+        });
         frag.appendChild(linha);
     });
 
@@ -840,6 +992,8 @@ function renderizarDetalhe() {
 
     const cab = criar("div", "detalhe-cab");
     const bloco = criar("div");
+    bloco.appendChild(criar("div", "detalhe-rotulo",
+        "Payload " + String(indice + 1).padStart(2, "0") + " de " + payloads.length));
     bloco.appendChild(criar("h2", "detalhe-titulo", nomeDe(item, indice)));
 
     const etiquetas = criar("div", "etiquetas");
@@ -946,7 +1100,7 @@ async function copiar(texto, botao) {
         mostrarAviso("Payload copiada!");
 
         setTimeout(() => {
-            botao.textContent = "Copiar payload";
+            botao.textContent = botao.dataset.rotulo || "Copiar payload";
             botao.classList.remove("ok");
         }, 1800);
 
