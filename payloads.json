@@ -196,5 +196,17 @@
     "tipo": "FRONT",
     "porta": "80",
     "payload": "GET / HTTP/1.1 [lf]Host: www.tim.com.br[lf][lf]GET- / HTTP/1.1 [lf]Host: www.tim.com.br[lf][lf]GET / HTTP/1.1 [lf]Host: [host][lf]Connection: upgrade[lf]Upgrade: websocket[lf][lf][split][lf][lf]UNLOCK / [protocol][lf]Content-Length:9999999999999[lf][lf]"
-   }
+   },
+   {
+      "nome": "PADRÃO",
+    "tipo": "CDN",
+    "porta": "80",
+    "payload": "GET / HTTP/1.1[lf]Host: [host][lf]Connection: Upgrade[lf] Upgrade: Websocket[lf][lf]"
+  },
+  {
+    "nome": "TIM",
+    "tipo": "FRONT",
+    "porta": "80",
+    "payload": "GET / HTTP/1.1[crlf]Host: [rotate=meutim.tim.com.br;meuplano2.tim.com.br;auth.tim.com.br;meutim.com.br;auth2.tim.com.br;auth1.tim.com.br;auth3.tim.com.br;seu.timpromos.com.br;www.timpromos.com.br;timpromos.com.br][lf][lf]ACL / HTTP/1.1[lf]Host: [rotate=meutim.tim.com.br;meuplano2.tim.com.br;auth.tim.com.br;meutim.com.br;auth2.tim.com.br;auth1.tim.com.br;auth3.tim.com.br;seu.timpromos.com.br;www.timpromos.com.br;timpromos.com.br][crlf][instant_split][lf][lf]CHECKIN / HTTP/1.1[lf]Host:  www.timpromos.com.br[lf][lf]GET /seuidaqui HTTP/1.1[crlf]Host: [host][crlf]Connection: upgrade[crlf]User-Agent: [ua][crlf]Upgrade: websocket[crlf][crlf][split]UNLOCK /? HTTP/1.1[crlf]Host: www.timpromos.com.br[crlf]Content-Length:9999999999999[crlf][crlf]"
+  }
 ]
